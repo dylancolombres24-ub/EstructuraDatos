@@ -1,0 +1,65 @@
+#include <iostream>
+using namespace std;
+
+#include <iostream>
+
+using namespace std;
+
+void LLENA() {
+	cout << "Error: La pila esta LLENA." << endl;
+}
+
+void VACIA() {
+	cout << "Error: La pila esta VACIA." << endl;
+}
+
+void AGREGAR(int x, int S[], int n, int &tope) {
+	if (tope == n - 1) { 
+		LLENA();
+		return;
+	}
+	tope = tope + 1;
+	S[tope] = x;
+	cout << "-> Elemento " << x << " agregado con exito." << endl;
+}
+
+void ELIMINAR(int &x, int S[], int &tope) {
+	if (tope < 0) { 
+		VACIA();
+		return;
+	}
+	x = S[tope];
+	tope = tope - 1;
+	cout << "-> Se elimino el elemento: " << x << endl;
+}
+
+int main() {
+	int n = 5;           
+	int S[5];            
+	int tope = -1;
+	int x;               
+	int opcion;          
+	
+	do {
+		
+		cout << "\n--- GESTION DE PILA ---" << endl;
+		cout << "1. Ejecutar procedimiento AGREGAR" << endl;
+		cout << "2. Ejecutar procedimiento ELIMINAR" << endl;
+		cout << "3. Salir" << endl;
+		cout << "Elige una opcion: ";
+		cin >> opcion;
+		
+		if (opcion == 1) {
+			cout << "Que numero deseas agregar?: ";
+			cin >> x;
+			AGREGAR(x, S, n, tope);
+		} 
+		else if (opcion == 2) {
+			ELIMINAR(x, S, tope);
+		}
+		
+	} while (opcion != 3);
+	
+	return 0;
+}
+
